@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>财税门 - 财务税务经济金融一站式门户</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a5c8c;
+            --primary-dark: #074a70;
+            --primary-light: #e8f4f8;
+            --secondary: #2e7d32;
+            --secondary-light: #e8f5e9;
+            --background: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a6e;
+            --text-muted: #8a8a9a;
+            --border: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 页面顶部标题栏 */
+        .page-header {
+            background: linear-gradient(135deg, #f8f0ff 0%, #ffe4f0 50%, #f0e6ff 100%);
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .page-header .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .page-header .brand i {
+            font-size: 32px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .brand-name {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header .slogan {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6a6a8a;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 左侧智能对话区 */
+        .chat-section {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #f8f0ff 0%, #ffe4f0 50%, #f0e6ff 100%);
+            color: #4a4a6a;
+            padding: 60px 28px;
+            text-align: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-header .hello {
+            font-size: 80px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 12px;
+            font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+            text-shadow: 3px 3px 6px rgba(139, 92, 246, 0.15);
+            animation: helloFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes helloFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: linear-gradient(135deg, #f8f0ff 0%, #ffe4f0 50%, #f0e6ff 100%);
+            position: relative;
+            min-height: 0;
+        }
+
+        .welcome-message {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px 300px;
+            min-height: 100%;
+            position: relative;
+        }
+
+        .prompt-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            max-width: 220px;
+            text-align: center;
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .prompt-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #8b5cf6, #d946ef, #ec4899);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0.25;
+        }
+
+        .prompt-box .prompt-icon {
+            font-size: 16px;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .prompt-box .prompt {
+            font-size: 12px;
+            color: #4a4a6a;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+        }
+
+        .prompt-box .prompt-hint {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(139, 92, 246, 0.15);
+            font-size: 10px;
+            color: #8b5cf6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            line-height: 1.7;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: white;
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 6px;
+        }
+
+        .chat-input-area {
+            padding: 20px 24px;
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 580px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 248, 255, 0.98) 100%);
+            backdrop-filter: blur(20px);
+            padding: 16px 20px;
+            border-radius: 24px;
+            box-shadow: 
+                0 12px 40px rgba(139, 92, 246, 0.25),
+                0 4px 12px rgba(139, 92, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(139, 92, 246, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-input-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .input-hint {
+            font-size: 14px;
+            color: #4a4a6a;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .input-hint i {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .input-sub-hint {
+            font-size: 12px;
+            color: #8b5cf6;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            background: rgba(139, 92, 246, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-input:focus {
+            background: rgba(139, 92, 246, 0.03);
+        }
+
+        .chat-input::placeholder {
+            color: #a0a0b0;
+            font-size: 15px;
+        }
+
+        .send-btn {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .send-btn:hover {
+            background: linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #db2777 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .send-btn:active {
+            transform: scale(0.98);
+        }
+
+        .send-btn i {
+            transition: transform 0.3s;
+        }
+
+        .send-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* 每日简报 */
+        .daily-briefing {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #f8f0ff 0%, #ffe4f0 50%, #f0e6ff 100%);
+            padding: 16px 20px;
+            border-top: 1px solid rgba(139, 92, 246, 0.1);
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 20;
+        }
+
+        .briefing-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .briefing-header i {
+            font-size: 14px;
+            color: #8b5cf6;
+        }
+
+        .briefing-header h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a4a6a;
+        }
+
+        .briefing-date {
+            margin-left: auto;
+            font-size: 11px;
+            color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .briefing-content {
+            font-size: 12px;
+            color: #5a5a7a;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .briefing-content p {
+            position: relative;
+            padding-left: 12px;
+            margin-bottom: 4px;
+        }
+
+        .briefing-content p::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 50%;
+        }
+
+        .briefing-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .briefing-tag {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* 右侧信息展示区 */
+        .info-section {
+            flex: 0 0 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1b5e20 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .refresh-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .refresh-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .refresh-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-content {
+            padding: 20px 24px;
+        }
+
+        /* 考试报名卡片 */
+        .exam-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .exam-item {
+            padding: 18px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid #dc2626;
+            transition: all 0.2s;
+        }
+
+        .exam-item:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .exam-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .exam-date {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exam-countdown {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .exam-countdown.active {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .exam-countdown.ended {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .exam-link {
+            font-size: 13px;
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .exam-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .exam-history-toggle {
+            font-size: 12px;
+            color: #dc2626;
+            cursor: pointer;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .exam-history-toggle:hover {
+            opacity: 0.7;
+        }
+
+        .exam-history {
+            display: none;
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .exam-history.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .history-item {
+            padding: 4px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px dashed rgba(220, 38, 38, 0.2);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .exam-notice {
+            margin-top: 16px;
+            padding: 12px;
+            background: #fff8e1;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: #f57c00;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 政策列表 */
+        .policy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .policy-item {
+            padding: 16px 20px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .policy-item:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateX(4px);
+        }
+
+        .policy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 12px;
+        }
+
+        .policy-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .policy-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .policy-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .policy-org {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .policy-summary {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .policy-status {
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: rgba(10, 92, 140, 0.08);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: var(--background);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .chat-section,
+            .info-section {
+                flex: 1 1 100%;
+            }
+
+            .chat-section {
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 12px;
+            }
+
+            .exam-list {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .refresh-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 提示信息 */
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .alert-info {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- 页面顶部标题栏 -->
+        <header class="page-header">
+            <div class="brand">
+                <i class="fas fa-landmark"></i>
+                <span class="brand-name">财税门</span>
+            </div>
+            <div class="slogan">财务 · 税务 · 经济 · 金融<br>一站式信息获取与交叉融合</div>
+        </header>
+
+        <div class="container">
+        <!-- 左侧智能对话区 -->
+        <section class="chat-section">
+            <div class="chat-header">
+                <div class="hello">HELLO</div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message"></div>
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <div class="input-hint">
+                        <i class="fas fa-sparkles"></i>
+                        <span>请输入您的问题，获取财税金融领域的专业解答</span>
+                    </div>
+                    <div class="input-row">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题..." maxlength="200">
+                        <button class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            发送
+                        </button>
+                    </div>
+                    <div class="input-sub-hint">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <span>智能问答 · 实时响应</span>
+                    </div>
+                </div>
+            </div>
+            <div class="daily-briefing" id="dailyBriefing">
+                <div class="briefing-header">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>每日简报</h3>
+                    <span class="briefing-date" id="briefingDate"></span>
+                </div>
+                <div class="briefing-content" id="briefingContent"></div>
+                <div class="briefing-tags" id="briefingTags"></div>
+            </div>
+        </section>
+
+        <!-- 右侧信息展示区 -->
+        <section class="info-section">
+            <!-- 考试报名信息 -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calendar-alt"></i> 当前考试报名信息</h3>
+                </div>
+                <div class="card-content">
+                    <div class="exam-list" id="examList">
+                        <!-- 动态生成 -->
+                    </div>
+                    <div class="exam-notice">
+                        <i class="fas fa-clock"></i>
+                        <span>具体时间以官方最新公告为准</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最新政策提炼 -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-newspaper"></i> 最新财税政策提炼</h3>
+                    <button class="refresh-btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        从官网刷新
+                    </button>
+                </div>
+                <div class="card-content">
+                    <div id="policyAlert"></div>
+                    <div class="policy-list" id="policyList">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- 政策详情模态框 -->
+    <div class="modal-overlay" id="policyModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">政策详情</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" id="modalConfirm">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // 智能问答系统
+        // ============================================
+        const qaDatabase = {
+            '增值税': '一般纳税人增值税税率主要为13%、9%、6%和0%；小规模纳税人征收率通常为3%（特定时期有减免）。具体需看业务类型。',
+            '小规模': '一般纳税人增值税税率主要为13%、9%、6%和0%；小规模纳税人征收率通常为3%（特定时期有减免）。具体需看业务类型。',
+            '税率': '一般纳税人增值税税率主要为13%、9%、6%和0%；小规模纳税人征收率通常为3%（特定时期有减免）。具体需看业务类型。',
+            '个税': '目前居民个人综合所得起征点为每月5000元（每年6万元），另有三险一金及专项附加扣除。',
+            '个人所得税': '目前居民个人综合所得起征点为每月5000元（每年6万元），另有三险一金及专项附加扣除。',
+            '起征点': '目前居民个人综合所得起征点为每月5000元（每年6万元），另有三险一金及专项附加扣除。',
+            '企业所得税': '基本税率为25%，高新技术企业、小型微利企业等可享受优惠税率（如15%、2.5%等）。',
+            '所得税': '企业所得税基本税率为25%，高新技术企业、小型微利企业等可享受优惠税率（如15%、2.5%等）。',
+            '税务师': '当前税务师报名时间一般为每年5月-7月，报名网址：https://ksbm.ecctaa.cn，具体以官方通知为准。',
+            '税务师报名': '当前税务师报名时间一般为每年5月-7月，报名网址：https://ksbm.ecctaa.cn，具体以官方通知为准。',
+            '注会': '注会报名通常在每年4月，网址：https://cpaexam.cicpa.org.cn。',
+            '注册会计师': '注会报名通常在每年4月，网址：https://cpaexam.cicpa.org.cn。',
+            'CPA': '注会报名通常在每年4月，网址：https://cpaexam.cicpa.org.cn。',
+            '发票': '可通过全国增值税发票查验平台（https://inv-veri.chinatax.gov.cn）查询。',
+            '发票查验': '可通过全国增值税发票查验平台（https://inv-veri.chinatax.gov.cn）查询。',
+            '查验': '可通过全国增值税发票查验平台（https://inv-veri.chinatax.gov.cn）查询。'
+        };
+
+        const defaultResponse = '该问题涉及复杂政策，建议咨询当地税务机关或查阅最新公告。';
+
+        function getAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            for (const [keyword, response] of Object.entries(qaDatabase)) {
+                if (message.includes(keyword)) {
+                    return response;
+                }
+            }
+            return defaultResponse;
+        }
+
+        // ============================================
+        // 聊天功能
+        // ============================================
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function formatTime(date) {
+            const hours = date.getHours().toString().padStart(2, '0');
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
+
+        function addMessage(content, isUser = false) {
+            // 首次发送消息时移除欢迎界面
+            const welcomeMsg = chatMessages.querySelector('.welcome-message');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            messageDiv.innerHTML = `
+                <div>${content}</div>
+                <div class="message-time">${formatTime(new Date())}</div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleSend() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // 添加用户消息
+            addMessage(message, true);
+            chatInput.value = '';
+
+            // 模拟AI回复延迟
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, false);
+            }, 500);
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSend();
+            }
+        });
+
+        // ============================================
+        // 考试报名信息
+        // ============================================
+        const examData = [
+            {
+                name: '税务师',
+                startDate: '2025-05-13',
+                endDate: '2025-07-15',
+                url: 'https://ksbm.ecctaa.cn',
+                history: ['2025年: 5月13日-7月15日（补报名8月11日-8月22日）', '2024年: 5月8日-7月8日', '2023年: 5月8日-7月10日']
+            },
+            {
+                name: '注册会计师（CPA）',
+                startDate: '2025-04-06',
+                endDate: '2025-04-28',
+                url: 'https://cpaexam.cicpa.org.cn',
+                history: ['2025年: 4月6日-4月28日', '2024年: 4月8日-4月30日', '2023年: 4月6日-4月28日']
+            },
+            {
+                name: '中级会计师',
+                startDate: '2025-06-12',
+                endDate: '2025-07-02',
+                url: 'http://kzp.mof.gov.cn',
+                history: ['2025年: 6月12日-7月2日', '2024年: 6月12日-7月2日', '2023年: 6月20日-7月10日']
+            },
+            {
+                name: '初级会计师',
+                startDate: '2025-01-03',
+                endDate: '2025-01-24',
+                url: 'http://kzp.mof.gov.cn',
+                history: ['2025年: 1月3日-1月24日', '2024年: 1月5日-1月26日', '2023年: 2月7日-2月28日']
+            }
+        ];
+
+        function getCountdown(endDate) {
+            const now = new Date();
+            const end = new Date(endDate);
+            const diff = end - now;
+
+            if (diff < 0) {
+                return { text: '已截止', status: 'ended' };
+            }
+
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            return { text: `还剩 ${days} 天`, status: 'active' };
+        }
+
+        function renderExamList() {
+            const examList = document.getElementById('examList');
+            examList.innerHTML = examData.map((exam, index) => {
+                const countdown = getCountdown(exam.endDate);
+                return `
+                    <div class="exam-item">
+                        <div class="exam-name">${exam.name}</div>
+                        <div class="exam-date">
+                            <i class="fas fa-calendar"></i>
+                            ${exam.startDate} 至 ${exam.endDate}
+                        </div>
+                        <div class="exam-countdown ${countdown.status}">
+                            <i class="fas fa-hourglass-half"></i>
+                            ${countdown.text}
+                        </div>
+                        <div class="exam-history-toggle" onclick="toggleHistory(${index})">
+                            <i class="fas fa-history"></i>
+                            历年报名时间参考
+                        </div>
+                        <div class="exam-history" id="history-${index}">
+                            ${exam.history.map(h => `<div class="history-item">${h}</div>`).join('')}
+                        </div>
+                        <a href="${exam.url}" target="_blank" class="exam-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            立即报名
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleHistory(index) {
+            const historyEl = document.getElementById(`history-${index}`);
+            historyEl.classList.toggle('show');
+        }
+
+        // ============================================
+        // 政策数据
+        // ============================================
+        const policyDatabase = [
+            {
+                title: '关于增值税小规模纳税人减免增值税政策的公告（财政部 税务总局公告2023年第19号）',
+                org: '财政部、税务总局',
+                date: '2023-08-02',
+                summary: '对月销售额10万元以下免征增值税，执行至2027年底。'
+            },
+            {
+                title: '关于延续实施个人所得税综合所得汇算清缴有关政策的公告（财政部 税务总局公告2023年第32号）',
+                org: '财政部、税务总局',
+                date: '2023-08-18',
+                summary: '延续实施个税汇算清缴政策至2027年底。'
+            },
+            {
+                title: '关于进一步支持小微企业和个体工商户发展有关税费政策的公告（财政部 税务总局公告2023年第12号）',
+                org: '财政部、税务总局',
+                date: '2023-08-02',
+                summary: '对小微企业减半征收"六税两费"等。'
+            },
+            {
+                title: '关于先进制造业企业增值税加计抵减政策的公告（财政部 税务总局公告2023年第43号）',
+                org: '财政部、税务总局',
+                date: '2023-09-03',
+                summary: '允许先进制造业企业按照当期可抵扣进项税额加计5%抵减应纳增值税税额。'
+            },
+            {
+                title: '关于提高个人所得税有关专项附加扣除标准的通知（国发〔2023〕13号）',
+                org: '国务院',
+                date: '2023-08-28',
+                summary: '3岁以下婴幼儿照护、子女教育、赡养老人专项附加扣除标准提高至每月2000元。'
+            }
+        ];
+
+        let currentPolicies = [...policyDatabase];
+
+        function renderPolicyList(policies, isBackup = false) {
+            const policyList = document.getElementById('policyList');
+            const policyAlert = document.getElementById('policyAlert');
+
+            if (isBackup) {
+                policyAlert.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>当前使用备用数据，无法连接到官方网站</span>
+                    </div>
+                `;
+            } else {
+                policyAlert.innerHTML = '';
+            }
+
+            policyList.innerHTML = policies.slice(0, 5).map((policy, index) => `
+                <div class="policy-item" data-index="${index}">
+                    <div class="policy-header">
+                        <div class="policy-title">${policy.title}</div>
+                        <div class="policy-date">${policy.date}</div>
+                    </div>
+                    <div class="policy-meta">
+                        <span class="policy-org">
+                            <i class="fas fa-building"></i>
+                            ${policy.org}
+                        </span>
+                    </div>
+                    <div class="policy-summary">${policy.summary}</div>
+                    <div class="policy-status">
+                        <i class="fas fa-info-circle"></i>
+                        点击查看详情
+                    </div>
+                </div>
+            `).join('');
+
+            // 添加点击事件
+            document.querySelectorAll('.policy-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const index = parseInt(item.dataset.index);
+                    showPolicyModal(policies[index]);
+                });
+            });
+        }
+
+        // ============================================
+        // 模态框功能
+        // ============================================
+        const policyModal = document.getElementById('policyModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalClose = document.getElementById('modalClose');
+        const modalConfirm = document.getElementById('modalConfirm');
+
+        function showPolicyModal(policy) {
+            modalTitle.textContent = '政策详情';
+            modalBody.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--primary); margin-bottom: 12px; font-size: 16px;">${policy.title}</h4>
+                    <div style="display: flex; gap: 20px; font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+                        <span><i class="fas fa-building"></i> ${policy.org}</span>
+                        <span><i class="fas fa-calendar"></i> ${policy.date}</span>
+                    </div>
+                </div>
+                <div style="background: var(--primary-light); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+                    <h5 style="font-size: 14px; margin-bottom: 8px; color: var(--primary);">政策要点</h5>
+                    <p style="font-size: 14px; line-height: 1.8; color: var(--text-primary);">${policy.summary}</p>
+                </div>
+                <div style="background: #fff8e1; padding: 16px; border-radius: var(--radius-sm); border-left: 4px solid #f57c00;">
+                    <h5 style="font-size: 14px; margin-bottom: 8px; color: #e65100;"><i class="fas fa-exclamation-circle"></i> 重要提示</h5>
+                    <p style="font-size: 13px; line-height: 1.7; color: #e65100;">
+                        以上内容为政策简要提炼，具体执行细则、适用条件及完整条款请以财政部、国家税务总局官方网站发布的正式文件为准。
+                        如有疑问，建议咨询当地税务机关或专业税务顾问。
+                    </p>
+                </div>
+            `;
+            policyModal.classList.add('active');
+        }
+
+        function closeModal() {
+            policyModal.classList.remove('active');
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalConfirm.addEventListener('click', closeModal);
+        policyModal.addEventListener('click', (e) => {
+            if (e.target === policyModal) {
+                closeModal();
+            }
+        });
+
+        // ============================================
+        // 刷新政策功能
+        // ============================================
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        async function fetchPoliciesFromOfficial() {
+            const proxyUrls = [
+                'https://api.allorigins.win/raw?url=',
+                'https://corsproxy.io/?'
+            ];
+            const targetUrl = 'https://www.chinatax.gov.cn/chinatax/n810341/n810755/index.html';
+
+            for (const proxy of proxyUrls) {
+                try {
+                    const response = await fetch(proxy + encodeURIComponent(targetUrl), {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'text/html'
+                        }
+                    });
+
+                    if (!response.ok) continue;
+
+                    const html = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    // 尝试提取通知列表
+                    const links = doc.querySelectorAll('a[href*="/n810341/n810755/"]');
+                    const policies = [];
+
+                    for (let i = 0; i < Math.min(links.length, 5); i++) {
+                        const link = links[i];
+                        const title = link.textContent?.trim();
+                        if (title && title.length > 10) {
+                            policies.push({
+                                title: title,
+                                org: '国家税务总局',
+                                date: new Date().toISOString().split('T')[0],
+                                summary: '点击查看原文了解详细内容'
+                            });
+                        }
+                    }
+
+                    if (policies.length > 0) {
+                        return { success: true, policies };
+                    }
+                } catch (error) {
+                    console.log('Proxy failed:', proxy, error.message);
+                    continue;
+                }
+            }
+
+            return { success: false };
+        }
+
+        refreshBtn.addEventListener('click', async () => {
+            refreshBtn.classList.add('loading');
+            refreshBtn.innerHTML = '<i class="fas fa-spinner"></i> 更新中...';
+
+            // 模拟1.5秒延迟
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            try {
+                const result = await fetchPoliciesFromOfficial();
+
+                if (result.success) {
+                    currentPolicies = result.policies;
+                    renderPolicyList(currentPolicies, false);
+                } else {
+                    // 从内置库随机抽取3条不同政策
+                    const shuffled = [...policyDatabase].sort(() => 0.5 - Math.random());
+                    currentPolicies = shuffled.slice(0, 3);
+                    renderPolicyList(currentPolicies, true);
+                }
+            } catch (error) {
+                // 使用备用数据
+                const shuffled = [...policyDatabase].sort(() => 0.5 - Math.random());
+                currentPolicies = shuffled.slice(0, 3);
+                renderPolicyList(currentPolicies, true);
+            }
+
+            refreshBtn.classList.remove('loading');
+            refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> 从官网刷新';
+        });
+
+        // ============================================
+        // 每日简报
+        // ============================================
+        const briefingData = {
+            date: new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }),
+            items: [
+                '关注当天税务、财务、经济、金融领域的重要动态',
+                '聚焦最新政策发布与解读',
+                '把握行业发展趋势与投资机会'
+            ],
+            tags: ['税务动态', '财务分析', '经济趋势', '金融政策']
+        };
+
+        function renderDailyBriefing() {
+            document.getElementById('briefingDate').textContent = briefingData.date;
+            document.getElementById('briefingContent').innerHTML = briefingData.items
+                .map(item => `<p>${item}</p>`).join('');
+            document.getElementById('briefingTags').innerHTML = briefingData.tags
+                .map(tag => `<span class="briefing-tag">${tag}</span>`).join('');
+        }
+
+        // ============================================
+        // 初始化
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExamList();
+            renderPolicyList(currentPolicies);
+            renderDailyBriefing();
+
+            // 每分钟更新倒计时
+            setInterval(renderExamList, 60000);
+        });
+    </script>
+</body>
+</html>
